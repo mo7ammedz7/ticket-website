@@ -1,0 +1,854 @@
+/* Mohammed Alzahrani - 24052685 */
+/* site styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.6;
+  color: #1a1a1a;
+  background-color: #fafafa;
+}
+
+.response-message {
+  display: none;
+  padding: 12px 24px;
+  text-align: center;
+  background: #d4edda;
+  color: #155724;
+  font-weight: 500;
+}
+
+header {
+  background-color: #fff;
+  padding: 16px 32px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  border-bottom: 1px solid #eee;
+}
+
+header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+header .left-section {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+header .logo {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  letter-spacing: -0.02em;
+}
+
+header .logo img {
+  width: 180px;
+  height: auto;
+  display: block;
+}
+
+header nav ul {
+  list-style: none;
+  display: flex;
+  gap: 24px;
+}
+
+header nav ul li a {
+  text-decoration: none;
+  color: #444;
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: color 0.2s ease;
+}
+
+header nav ul li a:hover {
+  color: #1967d2;
+}
+
+.auth-buttons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.auth-buttons .btn {
+  padding: 10px 20px;
+  background-color: #1967d2;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.auth-buttons .btn:hover {
+  background-color: #1557b0;
+  box-shadow: 0 2px 8px rgba(25, 103, 210, 0.3);
+}
+
+.auth-buttons .btn-admin {
+  background-color: #495057;
+  color: #fff;
+  border: 1px solid #343a40;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.auth-buttons .btn-admin:hover {
+  background-color: #343a40;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 48px 40px 56px;
+  background: linear-gradient(135deg, #f0f4fa 0%, #e8eef5 100%);
+  border-bottom: 1px solid #e5e9ef;
+}
+
+.hero-content h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+
+.hero-content p {
+  font-size: 1.05rem;
+  color: #555;
+  margin-top: 4px;
+}
+
+.hero-image img {
+  width: 320px;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.events {
+  padding: 48px 40px 64px;
+  background-color: #fff;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.events h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-bottom: 28px;
+  letter-spacing: -0.01em;
+}
+
+.events-grid {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 30px;
+  padding: 40px;
+  flex-wrap: nowrap;
+}
+
+.event-card {
+  flex: 1;
+  max-width: 280px;
+  background-color: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #e8e8e8;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  text-align: center;
+  padding: 0;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.event-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  border-color: #d0d5dd;
+}
+
+.event-card a {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.event-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 12px 12px 0 0;
+}
+
+.event-info {
+  padding: 20px 16px;
+  text-align: center;
+}
+
+.event-info h3,
+.event-card h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0;
+  padding: 18px 16px;
+  color: #1a1a1a;
+  letter-spacing: 0.02em;
+}
+
+.event-info .location {
+  font-weight: 500;
+  color: #555;
+  font-size: 0.9rem;
+}
+
+.event-info .price {
+  font-size: 1rem;
+  color: #1967d2;
+  font-weight: 600;
+}
+
+@media (max-width: 599px) {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-size: 16px;
+    min-width: 0;
+  }
+
+  .container {
+    padding: 0 16px;
+  }
+
+  header {
+    padding: 12px 16px;
+  }
+
+  header .container {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    text-align: center;
+  }
+
+  header .left-section {
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+  }
+
+  header .logo {
+    font-size: 1.25rem;
+  }
+
+  header .logo img {
+    max-width: 140px;
+  }
+
+  header nav ul {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    padding: 0;
+  }
+
+  header nav ul li a {
+    font-size: 0.95rem;
+    padding: 8px 4px;
+    display: inline-block;
+    min-height: 44px;
+    line-height: 28px;
+    box-sizing: border-box;
+  }
+
+  .auth-buttons {
+    flex-direction: row;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .auth-buttons .btn {
+    min-height: 44px;
+    min-width: 120px;
+    padding: 12px 20px;
+    font-size: 0.95rem;
+    border-radius: 8px;
+  }
+
+  .hero {
+    flex-direction: column;
+    text-align: center;
+    padding: 28px 20px 36px;
+    gap: 24px;
+  }
+
+  .hero-content h2 {
+    font-size: 1.5rem;
+    line-height: 1.25;
+    margin-bottom: 4px;
+  }
+
+  .hero-content p {
+    font-size: 1rem;
+  }
+
+  .hero-image img {
+    width: 100%;
+    max-width: 280px;
+    margin: 0 auto;
+  }
+
+  .events {
+    padding: 28px 16px 40px;
+  }
+
+  .events h2 {
+    font-size: 1.35rem;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+
+  .events-grid {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 0 8px;
+  }
+
+  .event-card {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .event-card img {
+    height: 180px;
+  }
+
+  .event-info h3,
+  .event-card h3 {
+    padding: 16px 12px;
+    font-size: 1.05rem;
+  }
+
+  .booking-page {
+    padding: 24px 16px 48px;
+  }
+
+  .booking-page h1 {
+    font-size: 1.5rem;
+  }
+
+  .booking-page .subtitle {
+    font-size: 0.95rem;
+    margin-bottom: 24px;
+  }
+
+  .back-link {
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+    min-height: 44px;
+    align-items: center;
+  }
+
+  .booking-section {
+    padding: 20px 18px;
+    margin-bottom: 18px;
+  }
+
+  .booking-section h2 {
+    font-size: 1.05rem;
+  }
+
+  .booking-section h2 .num {
+    width: 26px;
+    height: 26px;
+    font-size: 0.85rem;
+  }
+}
+
+@media (min-width: 600px) and (max-width: 1024px) {
+  .container {
+    padding: 0 24px;
+  }
+
+  header {
+    padding: 14px 24px;
+  }
+
+  header .logo {
+    font-size: 1.3rem;
+  }
+
+  header .logo img {
+    max-width: 160px;
+  }
+
+  header nav ul {
+    gap: 18px;
+  }
+
+  header nav ul li a {
+    font-size: 0.9rem;
+  }
+
+  .hero {
+    padding: 36px 28px 44px;
+    gap: 28px;
+  }
+
+  .hero-content h2 {
+    font-size: 1.75rem;
+  }
+
+  .hero-content p {
+    font-size: 1rem;
+  }
+
+  .hero-image img {
+    width: 260px;
+  }
+
+  .events {
+    padding: 36px 28px 52px;
+  }
+
+  .events h2 {
+    font-size: 1.4rem;
+    margin-bottom: 24px;
+  }
+
+  .events-grid {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 24px;
+    padding: 0 16px;
+  }
+
+  .event-card {
+    flex: 0 1 calc(50% - 12px);
+    max-width: 280px;
+  }
+
+  .event-card img {
+    height: 190px;
+  }
+
+  .booking-page {
+    padding: 32px 24px 56px;
+  }
+
+  .booking-section {
+    padding: 24px 26px;
+  }
+}
+
+@media (min-width: 1025px) {
+  .container {
+    padding: 0 32px;
+  }
+
+  header {
+    padding: 16px 32px;
+  }
+
+  .hero {
+    padding: 48px 40px 56px;
+  }
+
+  .hero-content h2 {
+    font-size: 2rem;
+  }
+
+  .hero-image img {
+    width: 320px;
+  }
+
+  .events {
+    padding: 48px 40px 64px;
+  }
+
+  .events h2 {
+    font-size: 1.5rem;
+    margin-bottom: 28px;
+  }
+
+  .events-grid {
+    gap: 30px;
+    padding: 40px;
+    flex-wrap: nowrap;
+  }
+
+  .event-card {
+    flex: 1;
+    max-width: 280px;
+  }
+}
+
+.main-content .btn,
+.profile-page .btn,
+.admin-content .btn {
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: #1967d2;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.main-content .btn:hover,
+.profile-page .btn:hover,
+.admin-content .btn:hover {
+  background-color: #1557b0;
+  box-shadow: 0 2px 8px rgba(25, 103, 210, 0.3);
+}
+
+.profile-page {
+  max-width: 560px;
+}
+
+.profile-page h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 8px;
+}
+
+.profile-page .back-link {
+  display: inline-block;
+  margin-bottom: 24px;
+  color: #1967d2;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.profile-page .back-link:hover {
+  text-decoration: underline;
+}
+
+.profile-section {
+  margin-top: 28px;
+  padding: 24px;
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid #e8e8e8;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.profile-section:first-of-type {
+  margin-top: 24px;
+}
+
+.profile-section h2 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #eee;
+}
+
+.profile-page .form-group {
+  margin-bottom: 18px;
+}
+
+.profile-page .form-group:last-child {
+  margin-bottom: 0;
+}
+
+.profile-page label {
+  display: block;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 6px;
+  font-size: 0.95rem;
+}
+
+.profile-page input[type="text"],
+.profile-page input[type="password"],
+.profile-page input[type="date"],
+.profile-page input[type="url"] {
+  width: 100%;
+  max-width: 320px;
+  padding: 10px 14px;
+  font-size: 1rem;
+  border: 1px solid #d0d5dd;
+  border-radius: 8px;
+  background: #fff;
+  color: #1a1a1a;
+  transition: border-color 0.2s ease;
+}
+
+.profile-page input[type="text"]:focus,
+.profile-page input[type="password"]:focus,
+.profile-page input[type="date"]:focus,
+.profile-page input[type="url"]:focus {
+  outline: none;
+  border-color: #1967d2;
+  box-shadow: 0 0 0 3px rgba(25, 103, 210, 0.15);
+}
+
+.profile-page input[readonly] {
+  background: #f5f5f5;
+  cursor: not-allowed;
+  color: #555;
+}
+
+.profile-page .form-hint {
+  font-size: 0.85rem;
+  color: #666;
+  margin-top: 4px;
+}
+
+.profile-page .checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  color: #333;
+  cursor: pointer;
+}
+
+.profile-page input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
+
+.profile-page .btn-submit {
+  margin-top: 20px;
+}
+
+.profile-section-divider {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid #e8e8e8;
+}
+
+body.admin-page {
+  background-color: #fafafa;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: #1a1a1a;
+}
+
+.admin-header {
+  background-color: #fff;
+  padding: 16px 32px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  border-bottom: 1px solid #eee;
+}
+
+.admin-header .admin-header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.admin-header .admin-brand a {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  text-decoration: none;
+  letter-spacing: -0.02em;
+}
+
+.admin-header .admin-brand a:hover {
+  color: #1967d2;
+}
+
+.admin-header .admin-nav-inline {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.admin-header .admin-nav-inline a {
+  color: #1967d2;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.admin-header .admin-nav-inline a:hover {
+  text-decoration: underline;
+}
+
+.admin-nav {
+  background: #333;
+  padding: 12px 24px;
+  margin-bottom: 24px;
+  border-radius: 0 0 8px 8px;
+}
+
+.admin-nav a {
+  color: #fff;
+  margin-right: 20px;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: color 0.2s ease;
+}
+
+.admin-nav a:hover {
+  color: #a8d4ff;
+}
+
+.admin-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.admin-content h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 20px;
+}
+
+.admin-content .card {
+  display: inline-block;
+  border: 1px solid #e8e8e8;
+  border-radius: 12px;
+  padding: 24px;
+  margin: 8px;
+  min-width: 140px;
+  text-align: center;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.admin-content .card strong {
+  display: block;
+  font-size: 1.5rem;
+  color: #1a1a1a;
+  margin-top: 4px;
+}
+
+.admin-content table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 16px 0;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #e8e8e8;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.admin-content table th,
+.admin-content table td {
+  border: 1px solid #eee;
+  padding: 12px 16px;
+  text-align: left;
+}
+
+.admin-content table th {
+  background: #f5f5f5;
+  font-weight: 600;
+  color: #333;
+  font-size: 0.9rem;
+}
+
+.admin-content table tbody tr:hover {
+  background: #fafafa;
+}
+
+.admin-content .flash-messages {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px;
+}
+
+.admin-content .flash-messages li {
+  padding: 12px 16px;
+  margin-bottom: 8px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+
+.admin-content .flash-messages li.error {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+.admin-content .flash-messages li.success {
+  background: #d4edda;
+  color: #155724;
+}
+
+.admin-content form p,
+.admin-content .form-group {
+  margin-bottom: 16px;
+}
+
+.admin-content label {
+  display: block;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 6px;
+  font-size: 0.95rem;
+}
+
+.admin-content input[type="text"],
+.admin-content input[type="number"],
+.admin-content input[type="date"],
+.admin-content input[type="url"],
+.admin-content select,
+.admin-content textarea {
+  padding: 10px 14px;
+  font-size: 1rem;
+  border: 1px solid #d0d5dd;
+  border-radius: 8px;
+  background: #fff;
+  color: #1a1a1a;
+  max-width: 100%;
+}
+
+.admin-content input[type="text"],
+.admin-content input[type="number"],
+.admin-content input[type="date"],
+.admin-content input[type="url"] {
+  min-width: 200px;
+  max-width: 400px;
+}
+
+.admin-content textarea {
+  min-width: 300px;
+  max-width: 500px;
+  min-height: 80px;
+}
+
+.admin-content .btn {
+  margin-right: 8px;
+  margin-top: 8px;
+}

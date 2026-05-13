@@ -1,0 +1,29 @@
+<!-- Mohammed Alzahrani - 24052685 -->
+{% extends "admin/base.html" %}
+{% block title %}Manage Categories{% endblock %}
+{% block content %}
+<h1>Manage Categories</h1>
+<p><a href="{{ url_for('admin_category_add') }}" class="btn">Add category</a> <a href="{{ url_for('admin_dashboard') }}" class="btn">← Dashboard</a></p>
+<p style="color:#666;margin-bottom:16px">Categories group events. Each event must belong to one category.</p>
+<table>
+  <thead>
+    <tr><th>ID</th><th>Name</th><th>Actions</th></tr>
+  </thead>
+  <tbody>
+    {% for c in categories %}
+    <tr>
+      <td>{{ c.category_id }}</td>
+      <td>{{ c.category_name }}</td>
+      <td>
+        <a href="{{ url_for('admin_category_edit', category_id=c.category_id) }}" class="btn">Edit</a>
+        <form method="post" action="{{ url_for('admin_category_delete', category_id=c.category_id) }}" style="display:inline" onsubmit="return confirm('Delete this category? Events using it must be reassigned first.');">
+          <button type="submit" class="btn" style="background:#dc3545">Delete</button>
+        </form>
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="3">No categories yet. Add one to assign events.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,21 @@
+<!-- Mohammed Alzahrani - 24052685 -->
+{% extends "base.html" %}
+{% block title %}Home – Bristol Events{% endblock %}
+{% block content %}
+<section class="hero" style="margin-bottom:32px">
+  <h2>DISCOVER THE EVENTS</h2>
+  <p>Choose a category below to explore events.</p>
+</section>
+<section class="events">
+  <h2>BROWSE BY CATEGORY</h2>
+  <div class="category-cards" style="display:flex;flex-wrap:wrap;gap:15px">
+    {% for c in categories %}
+    <a href="{{ url_for('events_list') }}?category_id={{ c.category_id }}" style="text-decoration:none;color:inherit">
+      <span style="display:block;padding:16px 20px;border:1px solid #e0e0e0;border-radius:8px;background:#fff;font-weight:600">{{ c.category_name|capitalize }}</span>
+    </a>
+    {% else %}
+    <p>No categories yet. An admin can add categories under Admin → Categories.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

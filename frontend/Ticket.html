@@ -1,0 +1,87 @@
+<!-- Mohammed Alzahrani - 24052685 -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="description" content="buy tickets for bristol events">
+  <meta name="keyword" content="tickets, bristol, events">
+  <meta name="author" content="Mohammed Alzahrani">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="refresh" content="6000">
+  <title>Bristol Community Events</title>
+  <link rel="stylesheet" href="styles.css">
+
+</head>
+<body>
+  <div id="response-message" class="response-message" role="alert" aria-live="polite"></div>
+  <!-- navbar -->
+  <header>
+    <div class="container">
+       <div class="left-section">
+      <h1 class="logo">Bristol Events</h1>
+      <nav>
+        <ul>
+          <li><a href="Ticket.html">Home</a></li>
+          <li><a href="HelpCentre.html">Help Centre</a></li>
+          <li><a href="Booking.html">Booking</a></li>
+        </ul>
+      </nav>
+      </div>
+      <div class="auth-buttons">
+        <a href="SignIn.html"><button class="btn">Sign In</button></a>
+       <a href="Registration.html"><button class="btn">Register</button></a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h2>DISCOVER THE EVENTS</h2>
+      <p>Start exploring now</p>
+    </div>
+    <div class="hero-image">
+      <img src="img/BCE.png" alt="Bristol Community Events">
+    </div>
+  </section>
+
+  <section class="events">
+  <h2>EXPLORE ACTIVITY</h2>
+ <div class="events-grid">
+
+  <div class="event-card">
+    <a href="sport.html"><img src="img/sport.png" alt="Sport"></a>
+    <h3>SPORT</h3>
+  </div>
+
+  <div class="event-card">
+    <a href="musical.html"><img src="img/musical.png" alt="Musical"></a>
+    <h3>MUSICAL</h3>
+  </div>
+
+  <div class="event-card">
+    <a href="library.html"><img src="img/library.png" alt="Library"></a>
+    <h3>LIBRARY</h3>
+  </div>
+
+  <div class="event-card">
+    <a href="conference.html"><img src="img/conference.png" alt="Conference"></a>
+    <h3>CONFERENCE</h3>
+  </div>
+
+</div>
+  </section>
+
+  <script>
+    (function () {
+      var params = new URLSearchParams(location.search);
+      var msg = params.get('success') || params.get('info');
+      if (msg) {
+        var el = document.getElementById('response-message');
+        el.textContent = msg;
+        el.className = 'response-message success';
+        el.style.display = 'block';
+      }
+    })();
+  </script>
+</body>
+</html>

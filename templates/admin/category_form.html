@@ -1,0 +1,11 @@
+<!-- Mohammed Alzahrani - 24052685 -->
+{% extends "admin/base.html" %}
+{% block title %}{{ 'Edit' if category else 'Add' }} Category{% endblock %}
+{% block content %}
+<h1>{{ 'Edit' if category else 'Add' }} category</h1>
+<p><a href="{{ url_for('admin_categories_list') }}">← Back to categories</a></p>
+<form method="post">
+  <p><label>Category name</label><input type="text" name="category_name" value="{{ category.category_name if category else '' }}" required maxlength="100" style="width:300px"></p>
+  <button type="submit" class="btn">{{ 'Save' if category else 'Add' }}</button>
+</form>
+{% endblock %}

@@ -1,0 +1,75 @@
+<!-- Mohammed Alzahrani - 24052685 -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Bristol Events{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('frontend_page', filename='styles.css') }}">
+  <style>
+    .flash-messages .flash {
+      padding: 12px;
+      margin-bottom: 8px;
+      border-radius: 8px;
+      background: #d4edda;
+      color: #155724;
+    }
+    .flash-messages .flash.error {
+      background: #f8d7da;
+      color: #721c24;
+    }
+  </style>
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+  <div id="response-message" class="response-message" role="alert" aria-live="polite"></div>
+  <!-- navbar -->
+  <header>
+    <div class="container">
+      <div class="left-section">
+        <h1 class="logo"><a href="{{ url_for('index') }}" style="text-decoration:none;color:inherit">Bristol Events</a></h1>
+        <nav>
+          <ul>
+            <li><a href="{{ url_for('index') }}">Home</a></li>
+            {% if session.get('user_id') %}
+            <li><a href="{{ url_for('my_bookings') }}">My Bookings</a></li>
+            <li><a href="{{ url_for('profile') }}">Profile</a></li>
+            {% endif %}
+            <li><a href="{{ url_for('events_list') }}">Browse events</a></li>
+            <li><a href="{{ url_for('frontend_page', filename='HelpCentre.html') }}">Help Centre</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="auth-buttons">
+        {% if session.get('user_id') %}
+          <span style="margin-right:8px">{{ session.get('username') or 'User' }}</span>
+          {% if (session.get('usertype') or '')|lower == 'admin' %}
+          <a href="{{ url_for('admin_dashboard') }}"><button type="button" class="btn btn-admin">Admin features</button></a>
+          {% endif %}
+          <a href="{{ url_for('logout') }}"><button type="button" class="btn">Logout</button></a>
+        {% else %}
+          <a href="{{ url_for('frontend_page', filename='SignIn.html') }}"><button class="btn">Sign In</button></a>
+          <a href="{{ url_for('frontend_page', filename='Registration.html') }}"><button class="btn">Register</button></a>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+  <main class="main-content" style="max-width:1200px;margin:0 auto;padding:24px">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <ul class="flash-messages" style="list-style:none;margin:0 0 16px;padding:0">
+          {% for category, msg in messages %}
+            <li class="flash {{ category }}">{{ msg }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+  <!-- footer -->
+  <footer class="app-footer" style="text-align:center;padding:24px;color:#666;margin-top:40px">
+    <p>&copy; Bristol Community Events &nbsp;|&nbsp; <a href="{{ url_for('privacy') }}">Privacy Policy</a></p>
+  </footer>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

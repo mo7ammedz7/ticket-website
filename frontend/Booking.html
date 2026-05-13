@@ -1,0 +1,85 @@
+<!-- Mohammed Alzahrani - 24052685 -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Manage your Bristol Events bookings, cancellations and refunds">
+  <title>Booking Management | Bristol Community Events</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .booking-page { max-width: 900px; margin: 0 auto; padding: 40px 24px 60px; }
+    .booking-page h1 { font-size: 1.75rem; color: #1a1a1a; margin-bottom: 8px; font-weight: 600; }
+    .booking-page .subtitle { color: #666; margin-bottom: 32px; font-size: 1rem; }
+    .booking-section { background: #fff; border: 1px solid #e8e8e8; border-radius: 12px; padding: 28px 32px; margin-bottom: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+    .booking-section h2 { font-size: 1.15rem; color: #1a1a1a; margin-bottom: 14px; font-weight: 600; display: flex; align-items: center; gap: 10px; }
+    .booking-section h2 .num { width: 28px; height: 28px; background: #e8f0fe; color: #1967d2; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 0.9rem; font-weight: 700; }
+    .booking-section p { color: #444; line-height: 1.65; margin-bottom: 12px; font-size: 0.95rem; }
+    .booking-section ul { margin: 12px 0 0 20px; color: #444; line-height: 1.7; font-size: 0.95rem; }
+    .booking-section ul li { margin-bottom: 6px; }
+    .booking-cta { display: inline-block; margin-top: 16px; padding: 10px 20px; background: #1967d2; color: #fff; text-decoration: none; border-radius: 8px; font-weight: 600; font-size: 0.9rem; transition: background 0.2s; }
+    .booking-cta:hover { background: #1557b0; }
+    .back-link { display: inline-flex; align-items: center; gap: 6px; color: #1967d2; text-decoration: none; font-weight: 600; margin-bottom: 24px; font-size: 0.9rem; }
+    .back-link:hover { text-decoration: underline; }
+
+    .your-bookings { margin-bottom: 32px; }
+    .your-bookings .signin-prompt { background: #f0f4fa; border: 1px solid #d0d9e8; border-radius: 12px; padding: 24px; text-align: center; color: #444; }
+    .your-bookings .signin-prompt a { color: #1967d2; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="left-section">
+        <h1 class="logo">Bristol Events</h1>
+        <nav>
+          <ul>
+            <li><a href="Ticket.html">Home</a></li>
+            <li><a href="HelpCentre.html">Help Centre</a></li>
+            <li><a href="Booking.html">Booking</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="auth-buttons">
+        <a href="SignIn.html"><button class="btn">Sign In</button></a>
+        <a href="Registration.html"><button class="btn">Register</button></a>
+      </div>
+    </div>
+  </header>
+
+  <!-- booking help -->
+  <main class="booking-page">
+    <a href="Ticket.html" class="back-link">← Back to home</a>
+    <h1>Booking management</h1>
+    <p class="subtitle">View your bookings, cancel or request a refund from here.</p>
+
+    <section class="booking-section your-bookings">
+      <h2><span class="num">1</span> Your bookings</h2>
+      <p>When you are signed in, your bookings will appear here. From this page you can cancel a booking or request a refund (see sections below).</p>
+      <div class="signin-prompt">
+        <p>Sign in to see your bookings and to cancel or request a refund.</p>
+        <a href="SignIn.html">Sign in</a>
+      </div>
+    </section>
+
+    <section class="booking-section">
+      <h2><span class="num">2</span> Cancellation</h2>
+      <p>You can cancel a booking from this page when signed in. Cancellation is free more than 7 days before the event; within 7 days some events may not allow cancellation or may charge a fee.</p>
+      <ul>
+        <li>Sign in, then use the cancel option next to your booking.</li>
+        <li>Once cancelled, you can request a refund (see below) if you are within the refund window.</li>
+      </ul>
+    </section>
+
+    <section class="booking-section">
+      <h2><span class="num">3</span> Refund</h2>
+      <p>You can request a refund from this page when signed in. Refunds apply to cancelled bookings when the cancellation was made at least 7 days before the event. Money is returned to your original payment method within 5–10 business days.</p>
+      <ul>
+        <li>Cancel your booking first, then use the request refund option for that booking.</li>
+        <li>If you don't see the refund after 10 business days, contact the <a href="HelpCentre.html">Help Centre</a> with your booking reference.</li>
+      </ul>
+    </section>
+  </main>
+
+</body>
+</html>

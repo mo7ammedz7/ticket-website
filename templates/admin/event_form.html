@@ -1,0 +1,24 @@
+<!-- Mohammed Alzahrani - 24052685 -->
+{% extends "admin/base.html" %}
+{% block title %}{{ 'Edit' if event else 'Add' }} Event{% endblock %}
+{% block content %}
+<h1>{{ 'Edit' if event else 'Add' }} event</h1>
+<p><a href="{{ url_for('admin_events_list') }}">← Back to events</a></p>
+<form method="post">
+  <p><label>Category</label>
+    <select name="category_id" required>
+      <option value="">-- Select category --</option>
+      {% for c in categories %}
+      <option value="{{ c.category_id }}" {% if event and event.category_id == c.category_id %}selected{% endif %}>{{ c.category_name|capitalize }}</option>
+      {% endfor %}
+    </select>
+  </p>
+  <p><label>Title</label><input type="text" name="title" value="{{ event.title or '' }}" required maxlength="150" style="width:300px"></p>
+  <p><label>Image URL</label><input type="url" name="image" value="{{ event.image or '' }}" placeholder="https://..." style="width:400px"></p>
+  <p><label>Description</label><textarea name="description" rows="4" style="width:400px">{{ event.description or '' }}</textarea></p>
+  <p><label>Event date</label><input type="date" name="event_date" value="{{ event.event_date.strftime('%Y-%m-%d') if event and event.event_date else '' }}"></p>
+  <p><label>Price (£)</label><input type="number" name="price" step="0.01" min="0" value="{{ event.price or '' }}" required></p>
+  <p><label>Available tickets</label><input type="number" name="available_tickets" min="0" value="{{ event.available_tickets if event else '' }}" required></p>
+  <button type="submit" class="btn">{{ 'Save' if event else 'Add' }}</button>
+</form>
+{% endblock %}

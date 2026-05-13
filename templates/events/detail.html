@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}{{ event.title }} – Bristol Events{% endblock %}
+{% block content %}
+<p><a href="{{ url_for('events_list') }}">&larr; Back to events</a></p>
+{% if event.image %}<p><img src="{{ event.image }}" alt="{{ event.title }}" style="max-width:100%;max-height:300px;object-fit:cover;border-radius:8px"></p>{% endif %}
+<h1>{{ event.title }}</h1>
+<p>{{ event.description or 'No description.' }}</p>
+<p><strong>Date:</strong> {{ event.event_date.strftime('%d %b %Y') if event.event_date else 'TBC' }}</p>
+<p><strong>Category:</strong> {{ event.category_name or '-' }}</p>
+<p><strong>Price:</strong> £{{ "%.2f"|format(event.price or 0) }} per ticket</p>
+<p><strong>Available:</strong> {{ event.available_tickets or 0 }} tickets</p>
+{% if event.available_tickets and event.available_tickets > 0 %}
+  <p><a href="{{ url_for('event_book', event_id=event.event_id) }}" class="btn">Book tickets</a></p>
+{% else %}
+  <p><em>Sold out.</em></p>
+  {% if session.get('user_id') %}
+  <form method="post" action="{{ url_for('join_waiting_list', event_id=event.event_id) }}" style="display:inline">
+    <button type="submit" class="btn">Join Waiting List</button>
+  </form>
+  {% else %}
+  <p><a href="/SignIn.html" class="btn">Sign in to join waiting list</a></p>
+  {% endif %}
+{% endif %}
+{% if (session.get('usertype') or '')|lower == 'admin' %}
+<p style="margin-top:24px">
+  <a href="{{ url_for('admin_event_edit', event_id=event.event_id) }}" class="btn">Edit event</a>
+  <form method="post" action="{{ url_for('admin_event_delete', event_id=event.event_id) }}" style="display:inline" onsubmit="return confirm('Delete this event?');">
+    <button type="submit" class="btn" style="background:#dc3545">Delete event</button>
+  </form>
+</p>
+{% endif %}
+{% endblock %}

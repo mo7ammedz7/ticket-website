@@ -1,0 +1,31 @@
+<!-- Mohammed Alzahrani - 24052685 -->
+{% extends "admin/base.html" %}
+{% block title %}Manage Events{% endblock %}
+{% block content %}
+<h1>Manage Events</h1>
+<p><a href="{{ url_for('admin_event_add') }}" class="btn">Add event</a> <a href="{{ url_for('admin_dashboard') }}" class="btn">← Dashboard</a></p>
+<table>
+  <thead>
+    <tr><th>Title</th><th>Date</th><th>Category</th><th>Price</th><th>Available</th><th>Actions</th></tr>
+  </thead>
+  <tbody>
+    {% for e in events %}
+    <tr>
+      <td>{{ e.title }}</td>
+      <td>{{ e.event_date.strftime('%Y-%m-%d') if e.event_date else '-' }}</td>
+      <td>{{ e.category_name or '-' }}</td>
+      <td>£{{ "%.2f"|format(e.price or 0) }}</td>
+      <td>{{ e.available_tickets or 0 }}</td>
+      <td>
+        <a href="{{ url_for('admin_event_edit', event_id=e.event_id) }}" class="btn">Edit</a>
+        <form method="post" action="{{ url_for('admin_event_delete', event_id=e.event_id) }}" style="display:inline" onsubmit="return confirm('Delete this event?');">
+          <button type="submit" class="btn" style="background:#dc3545">Delete</button>
+        </form>
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="6">No events.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,17 @@
+<!-- Mohammed Alzahrani - 24052685 -->
+{% extends "admin/base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h1>Admin Dashboard</h1>
+<div class="card"><strong>{{ total_events }}</strong> Total Events</div>
+<div class="card"><strong>{{ total_bookings }}</strong> Total Bookings</div>
+<div class="card"><strong>{{ total_users }}</strong> Total Users</div>
+<div class="card"><strong>£{{ "%.2f"|format(total_revenue) }}</strong> Total Revenue</div>
+<p style="margin-top:24px">
+  <a href="{{ url_for('admin_categories_list') }}" class="btn">Manage Categories</a>
+  <a href="{{ url_for('admin_events_list') }}" class="btn">Manage Events</a>
+  <a href="{{ url_for('admin_users_list') }}" class="btn">Manage Users</a>
+  <a href="{{ url_for('admin_bookings_list') }}" class="btn">View Bookings</a>
+  <a href="{{ url_for('admin_reports') }}" class="btn">Reports</a>
+</p>
+{% endblock %}

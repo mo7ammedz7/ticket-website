@@ -1,0 +1,10 @@
+<!-- Mohammed Alzahrani - 24052685 -->
+{% extends "base.html" %}
+{% block title %}Server error – Bristol Events{% endblock %}
+{% block content %}
+<section style="text-align:center;padding:48px 24px">
+  <h1>500 – Server error</h1>
+  <p>Something went wrong. Please try again later.</p>
+  <p><a href="{{ url_for('index') }}" class="btn">Go to Home</a></p>
+</section>
+{% endblock %}

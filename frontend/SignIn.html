@@ -1,0 +1,199 @@
+<!-- Mohammed Alzahrani - 24052685 -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In</title>
+  <style>
+    /* sign in page */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background-color: #f8f9fa;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      width: 400px;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+    }
+
+    .header {
+      background-color: #f6f6f6;
+      text-align: center;
+      padding: 1rem;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .header h1 {
+      font-size: 1.5rem;
+      font-weight: 600;
+    }
+
+    .form-container {
+      padding: 2rem;
+    }
+
+    .form-container h2 {
+      font-size: 1.25rem;
+      font-weight: 500;
+      margin-bottom: 1rem;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.875rem;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 0.875rem;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: #007bff;
+    }
+
+    .form-actions {
+      margin-top: 1.5rem;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 0.75rem;
+      border: none;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      background-color: #ff5722;
+      color: #fff;
+    }
+
+    .btn:hover {
+      opacity: 0.9;
+    }
+
+    .form-message { margin-bottom: 1rem; padding: 0.75rem; border-radius: 6px; font-size: 0.875rem; }
+    .form-message.error { background: #f8d7da; color: #721c24; }
+    .form-message.success { background: #d4edda; color: #155724; }
+    .register-link {
+      text-align: center;
+      margin-top: 1rem;
+    }
+
+    .register-link a {
+      text-decoration: none;
+      color: #007bff;
+      font-size: 0.875rem;
+    }
+
+    .register-link a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 16px;
+        align-items: flex-start;
+        min-height: 100vh;
+      }
+      .container {
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        border-radius: 0;
+      }
+      .header {
+        padding: 1rem 1.25rem;
+      }
+      .header h1 {
+        font-size: 1.35rem;
+      }
+      .header p a {
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+      }
+      .form-container {
+        padding: 1.5rem 1.25rem;
+      }
+      .form-group input {
+        font-size: 16px;
+        padding: 12px 14px;
+        min-height: 44px;
+        box-sizing: border-box;
+      }
+      .btn {
+        min-height: 48px;
+        padding: 14px;
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <p style="margin-bottom: 0.5rem;"><a href="Ticket.html" style="color: #007bff; text-decoration: none; font-size: 0.9rem;">← Back to home</a></p>
+      <h1>Bristol Events</h1>
+    </div>
+
+    <!-- login form -->
+    <div class="form-container">
+      <h2>Sign In</h2>
+      <div id="form-message" class="form-message" role="alert" aria-live="polite"></div>
+      <form method="post" action="/login" novalidate>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="Enter your email" required autocomplete="email">
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" placeholder="Enter your password" required autocomplete="current-password">
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn">Sign In</button>
+        </div>
+      </form>
+      <div class="register-link">
+        <p>Don't have an account? <a href="Registration.html">Register here</a></p>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var params = new URLSearchParams(location.search);
+      var msg = params.get('success') || params.get('error');
+      var kind = params.get('success') ? 'success' : 'error';
+      if (msg) {
+        var el = document.getElementById('form-message');
+        el.textContent = msg;
+        el.className = 'form-message ' + kind;
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!-- Mohammed Alzahrani - 24052685 -->
+{% extends "admin/base.html" %}
+{% block title %}Reports{% endblock %}
+{% block content %}
+<h1>Reports</h1>
+<p><a href="{{ url_for('admin_dashboard') }}" class="btn">← Dashboard</a></p>
+
+<h2>Revenue per event</h2>
+<table>
+  <thead><tr><th>Event</th><th>Revenue (£)</th></tr></thead>
+  <tbody>
+    {% for r in profit_per_event %}
+    <tr><td>{{ r.title }}</td><td>£{{ "%.2f"|format(r.profit or 0) }}</td></tr>
+    {% else %}
+    <tr><td colspan="2">No data.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<h2>Number of bookings per event</h2>
+<table>
+  <thead><tr><th>Event</th><th>Bookings</th></tr></thead>
+  <tbody>
+    {% for r in bookings_per_event %}
+    <tr><td>{{ r.title }}</td><td>{{ r.booking_count or 0 }}</td></tr>
+    {% else %}
+    <tr><td colspan="2">No data.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<h2>Events in year</h2>
+<form method="get" style="margin-bottom:8px">
+  <select name="year">
+    {% for y in range(2024, 2028) %}
+    <option value="{{ y }}" {% if year == y %}selected{% endif %}>{{ y }}</option>
+    {% endfor %}
+  </select>
+  <button type="submit" class="btn">Go</button>
+</form>
+<table>
+  <thead><tr><th>Event</th><th>Date</th></tr></thead>
+  <tbody>
+    {% for r in events_in_year %}
+    <tr><td>{{ r.title }}</td><td>{{ r.event_date.strftime('%Y-%m-%d') if r.event_date else '-' }}</td></tr>
+    {% else %}
+    <tr><td colspan="2">No events in {{ year }}.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+<p><strong>Events in {{ year }}:</strong> {{ events_in_year|length }}</p>
+
+<h2>Available tickets per event</h2>
+<table>
+  <thead><tr><th>Event</th><th>Available</th></tr></thead>
+  <tbody>
+    {% for r in available_per_event %}
+    <tr><td>{{ r.title }}</td><td>{{ r.available_tickets or 0 }}</td></tr>
+    {% else %}
+    <tr><td colspan="2">No data.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<h2>Upcoming events by category</h2>
+<form method="get" style="margin-bottom:8px">
+  <select name="category_id">
+    <option value="">All categories</option>
+    {% for c in category_options %}
+    <option value="{{ c.category_id }}" {% if category_id_filter == c.category_id %}selected{% endif %}>{{ c.category_name }}</option>
+    {% endfor %}
+  </select>
+  <button type="submit" class="btn">Filter</button>
+</form>
+<table>
+  <thead><tr><th>Event</th><th>Date</th><th>Category</th></tr></thead>
+  <tbody>
+    {% for r in upcoming_by_category %}
+    <tr><td>{{ r.title }}</td><td>{{ r.event_date.strftime('%Y-%m-%d') if r.event_date else '-' }}</td><td>{{ r.category_name or '-' }}</td></tr>
+    {% else %}
+    <tr><td colspan="3">No upcoming events.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
